@@ -1,0 +1,84 @@
+{
+  "config": {
+    "flow_title": "Vanke Property (Zhuzhe'er)",
+    "step": {
+      "user": {
+        "title": "Sign in to Zhuzhe'er",
+        "description": "An SMS verification code will be sent to this mobile number. The app has no general password login, so this integration only uses SMS codes.",
+        "data": {
+          "mobile": "Mobile number",
+          "scan_interval": "Update interval (minutes)",
+          "track_carport": "Collect parking bills",
+          "history_months": "Months of bill history"
+        },
+        "data_description": {
+          "scan_interval": "30 minutes or more is recommended; frequent polling may trigger rate limits.",
+          "track_carport": "Disable to collect house bills only.",
+          "history_months": "Bills are fetched month by month with area/usage, unit price and discount. More months means a slower first load. Default 24."
+        }
+      },
+      "sms": {
+        "title": "Enter the SMS code",
+        "description": "A code was sent to {mobile}. {note}",
+        "data": {
+          "code": "SMS code",
+          "resend": "Resend the code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The session for {mobile} has expired. Submit to receive a new SMS code."
+      },
+      "reauth_code": {
+        "title": "Enter the SMS code",
+        "description": "A code was sent to {mobile}.",
+        "data": {
+          "code": "SMS code"
+        }
+      }
+    },
+    "error": {
+      "sms_failed": "Failed to send the code, please try again later",
+      "captcha_required": "This number requires an image captcha. Sign in once in the official app, then retry.",
+      "invalid_code": "The code is wrong or expired",
+      "cannot_connect": "Cannot reach the Vanke server, check your network and retry",
+      "unknown": "Unknown error",
+      "not_registered": "This mobile number is not registered in the app. Register it in the app first."
+    },
+    "abort": {
+      "already_configured": "This account is already configured",
+      "reauth_successful": "Signed in again successfully"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vanke Property options",
+        "data": {
+          "scan_interval": "Update interval (minutes)",
+          "track_carport": "Collect parking bills",
+          "history_months": "Months of bill history",
+          "parking_area": "Parking space area (sqm, optional)"
+        },
+        "data_description": {
+          "history_months": "Default 24, maximum 36 months.",
+          "parking_area": "Some communities do not expose parking bills. Enter the area from your property certificate if the API returns none; 0 means empty."
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Refresh bills",
+      "description": "Re-fetch houses, parking spaces and all bills for the account."
+    },
+    "dump_all": {
+      "name": "Dump all data",
+      "description": "Return all raw data currently held by the integration."
+    },
+    "dump_bills": {
+      "name": "Dump bill details",
+      "description": "Return summary, history and period bills for a house."
+    }
+  }
+}

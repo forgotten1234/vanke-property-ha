@@ -1,0 +1,84 @@
+{
+  "config": {
+    "flow_title": "万科物业（住这儿）",
+    "step": {
+      "user": {
+        "title": "登录「住这儿」账号",
+        "description": "提交后会自动向该手机号发送短信验证码。App 没有通用密码登录入口，这里同样只用短信验证码登录。",
+        "data": {
+          "mobile": "手机号",
+          "scan_interval": "刷新间隔（分钟）",
+          "track_carport": "采集车位账单",
+          "history_months": "逐月账单回溯月数"
+        },
+        "data_description": {
+          "scan_interval": "建议 30 分钟以上，过于频繁可能触发风控。",
+          "track_carport": "关闭后只采集房产账单。",
+          "history_months": "首次会按账期逐条拉取明细（面积/用量、单价、折扣），月数越多首次加载越慢，默认 24 个月。"
+        }
+      },
+      "sms": {
+        "title": "输入短信验证码",
+        "description": "验证码已发送至 {mobile}。{note}",
+        "data": {
+          "code": "短信验证码",
+          "resend": "重新发送验证码"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新登录",
+        "description": "账号 {mobile} 的登录状态已失效，提交后会重新发送短信验证码。"
+      },
+      "reauth_code": {
+        "title": "输入短信验证码",
+        "description": "验证码已发送至 {mobile}。",
+        "data": {
+          "code": "短信验证码"
+        }
+      }
+    },
+    "error": {
+      "sms_failed": "验证码发送失败，请稍后重试",
+      "captcha_required": "该号码被要求图形验证码，请先在「住这儿」App 正常登录一次后再试",
+      "invalid_code": "验证码不正确或已过期",
+      "cannot_connect": "无法连接万科物业服务器，请检查网络后重试",
+      "unknown": "未知错误",
+      "not_registered": "该手机号尚未注册「住这儿」，请先在 App 完成注册后再添加"
+    },
+    "abort": {
+      "already_configured": "该账号已配置",
+      "reauth_successful": "重新登录成功"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "万科物业选项",
+        "data": {
+          "scan_interval": "刷新间隔（分钟）",
+          "track_carport": "采集车位账单",
+          "history_months": "逐月账单回溯月数",
+          "parking_area": "车位面积（㎡，可选）"
+        },
+        "data_description": {
+          "history_months": "默认 24 个月，最大 36 个月。",
+          "parking_area": "部分小区未开通车位账单查询，接口拿不到面积时可在这里手填产权面积；填 0 表示不填。"
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "刷新账单",
+      "description": "立即重新拉取账号下的房产、车位与账单数据。"
+    },
+    "dump_all": {
+      "name": "导出全部数据",
+      "description": "返回集成当前持有的全部原始数据。"
+    },
+    "dump_bills": {
+      "name": "导出账单明细",
+      "description": "按房产返回汇总账单、历史账单与账期账单。"
+    }
+  }
+}

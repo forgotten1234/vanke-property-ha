@@ -1,0 +1,61 @@
+refresh:
+  name: 刷新账单
+  description: 立即重新拉取账号下的房产、车位与账单数据。
+  fields:
+    entry_id:
+      name: 集成条目 ID
+      description: 留空则刷新全部万科物业集成条目。
+      required: false
+      selector:
+        text:
+
+dump_all:
+  name: 导出全部数据
+  description: 返回集成当前持有的全部原始数据（用户、房产、车位、账单、历史、预存账户）。
+  fields:
+    entry_id:
+      name: 集成条目 ID
+      description: 留空则导出全部条目。
+      required: false
+      selector:
+        text:
+
+dump_bills:
+  name: 导出账单明细
+  description: 按房产返回汇总账单、历史账单，可选按账期区间补充账期账单。
+  fields:
+    entry_id:
+      name: 集成条目 ID
+      required: false
+      selector:
+        text:
+    serv_code:
+      name: 房产编码
+      description: 留空则导出全部房产。
+      required: false
+      selector:
+        text:
+    start_month:
+      name: 起始账期
+      description: 形如 202401，仅与账期账单相关。
+      required: false
+      selector:
+        text:
+    end_month:
+      name: 结束账期
+      description: 形如 202612，仅与账期账单相关。
+      required: false
+      selector:
+        text:
+    month:
+      name: 单月明细账期
+      description: 形如 202611，给出后会额外返回该月账单明细。
+      required: false
+      selector:
+        text:
+    charge_type:
+      name: 费用类型码
+      description: 配合单月明细使用，默认 0（全部）。
+      required: false
+      selector:
+        text:
