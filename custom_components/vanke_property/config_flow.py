@@ -15,6 +15,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .api import VankeApiError, VankeAuthError, VankeClient, VankeError
 from .const import (
     CONF_DEVICE_ID,
+    CONF_EXCLUDE_CARPORTS,
     CONF_HISTORY_MONTHS,
     CONF_MOBILE,
     CONF_PARKING_AREA,
@@ -23,6 +24,7 @@ from .const import (
     CONF_TOKEN,
     CONF_TOKEN_EXPIRES,
     CONF_TRACK_CARPORT,
+    DEFAULT_EXCLUDE_CARPORTS,
     DEFAULT_HISTORY_MONTHS,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
@@ -302,6 +304,12 @@ class VankeOptionsFlow(OptionsFlow):
                         CONF_PARKING_AREA,
                         default=self.config_entry.options.get(CONF_PARKING_AREA, 0.0),
                     ): vol.All(vol.Coerce(float), vol.Range(min=0.0, max=500.0)),
+                    vol.Optional(
+                        CONF_EXCLUDE_CARPORTS,
+                        default=self.config_entry.options.get(
+                            CONF_EXCLUDE_CARPORTS, DEFAULT_EXCLUDE_CARPORTS
+                        ),
+                    ): str,
                 }
             ),
         )

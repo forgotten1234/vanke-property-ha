@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import time
 from datetime import datetime, timedelta
 from typing import Any
@@ -25,6 +26,8 @@ from .api import (
 )
 from .const import (
     BILL_CATEGORIES,
+    CONF_EXCLUDE_CARPORTS,
+    DEFAULT_EXCLUDE_CARPORTS,
     DEFAULT_HISTORY_MONTHS,
     DEFAULT_PARKING_AREA,
     DEFAULT_SCAN_INTERVAL,
@@ -34,6 +37,13 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 CATEGORY_ORDER = ("carport", "sewage", "water", "electricity", "gas", "property", "other")
+
+
+def _parse_codes(raw: str | None) -> set[str]:
+    """把逗号 / 空格 / 换行分隔的车位编号拆成集合。"""
+    if not raw:
+        return set()
+    return {code.strip() for code in re.split(r"[,\s]+", raw) if code.strip()}
 
 
 def categorize(item_name: str | None) -> str:
@@ -157,6 +167,7 @@ class VankeCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         track_carport: bool = True,
         history_months: int = DEFAULT_HISTORY_MONTHS,
         parking_area: float = DEFAULT_PARKING_AREA,
+        exclude_carports: str = DEFAULT_EXCLUDE_CARPORTS,
         name: str = DOMAIN,
     ) -> None:
         super().__init__(
@@ -169,6 +180,7 @@ class VankeCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.track_carport = track_carport
         self.history_months = max(int(history_months or DEFAULT_HISTORY_MONTHS), 1)
         self.parking_area = max(float(parking_area or 0.0), 0.0)
+        self.exclude_carports = _parse_codes(exclude_carports)
         self._last_token_refresh = 0.0
         self._five_cache: dict[str, list[dict[str, Any]]] = {}
         self._carport_detail_cache: dict[str, list[dict[str, Any]]] = {}
@@ -491,6 +503,19 @@ class VankeCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self.track_carport:
             try:
                 carports_raw = await self.client.async_carports()
+                if self.exclude_carports:
+                    _before = len(carports_raw)
+                    carports_raw = [
+                        c
+                        for c in carports_raw
+                        if billing.pick(c, "parkingCode", "parking_code", default=None)
+                        not in self.exclude_carports
+                    ]
+                    if _before != len(carports_raw):
+                        _LOGGER.debug(
+                            "已按 exclude_carports 屏蔽 %d 个车位",
+                            _before - len(carports_raw),
+                        )
                 car_results = await asyncio.gather(
                     *(
                         self._fetch_carport(c)

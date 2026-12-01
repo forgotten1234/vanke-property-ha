@@ -58,11 +58,13 @@
           "scan_interval": "Update interval (minutes)",
           "track_carport": "Collect parking bills",
           "history_months": "Months of bill history",
-          "parking_area": "Parking space area (sqm, optional)"
+          "parking_area": "Parking space area (sqm, optional)",
+          "exclude_carports": "Carports to ignore (optional)"
         },
         "data_description": {
           "history_months": "Default 24, maximum 36 months.",
-          "parking_area": "Some communities do not expose parking bills. Enter the area from your property certificate if the API returns none; 0 means empty."
+          "parking_area": "Some communities do not expose parking bills. Enter the area from your property certificate if the API returns none; 0 means empty.",
+          "exclude_carports": "Comma-separated parking codes. Matching carports get no entities and are left out of the carport arrears total, which helps with carports you no longer rent but are still billed for."
         }
       }
     }

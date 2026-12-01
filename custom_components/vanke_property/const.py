@@ -38,7 +38,11 @@ CONF_TRACK_CARPORT = "track_carport"
 CONF_HISTORY_MONTHS = "history_months"
 # 部分小区未开通车位账单查询（HTTP 403 模块不可用），此时车位面积只能手填
 CONF_PARKING_AREA = "parking_area"
+CONF_EXCLUDE_CARPORTS = "exclude_carports"
 DEFAULT_PARKING_AREA = 0.0
+# 逗号 / 空格 / 换行分隔的 parking_code，命中的车位不建实体、不计入欠费合计。
+# 用于「已经退租但物业仍挂账」的车位。
+DEFAULT_EXCLUDE_CARPORTS = ""
 
 # 接口路径（相对 AUTH_BASE_URL / BASE_URL）
 

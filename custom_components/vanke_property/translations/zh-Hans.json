@@ -58,11 +58,13 @@
           "scan_interval": "刷新间隔（分钟）",
           "track_carport": "采集车位账单",
           "history_months": "逐月账单回溯月数",
-          "parking_area": "车位面积（㎡，可选）"
+          "parking_area": "车位面积（㎡，可选）",
+          "exclude_carports": "屏蔽的车位编号（可选）"
         },
         "data_description": {
           "history_months": "默认 24 个月，最大 36 个月。",
-          "parking_area": "部分小区未开通车位账单查询，接口拿不到面积时可在这里手填产权面积；填 0 表示不填。"
+          "parking_area": "部分小区未开通车位账单查询，接口拿不到面积时可在这里手填产权面积；填 0 表示不填。",
+          "exclude_carports": "多个编号用逗号分隔。命中的车位不生成实体、也不计入车位欠费合计，适合已退租但物业仍挂账的车位。"
         }
       }
     }
